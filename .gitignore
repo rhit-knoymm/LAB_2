@@ -1,0 +1,103 @@
+# .gitignore file
+#  
+# Set up for Microchip/MPLAB X development
+# MPLAB X .gitignore New File generation
+#  
+# Needs to be located in repo root directory above project folder
+# .gitignore
+# project.X/
+
+# MPLAB X IDE specific
+*/~*.*
+*/debug/
+*/build/ 
+*/dist/
+*/disassembly/
+*/.generated_files/
+*/nbproject/private/
+*/nbproject/*.mk
+*/nbproject/*.bash
+*/nbproject/Makefile-genesis.properties
+
+# MPLAB X IDE specific temporary and user files
+*.log
+*.log.*
+*.tmp
+*.bak
+*.user
+*.orig
+
+# Git itself
+.git/
+
+# Common build output files for Microchip/PIC projects
+*.hex
+*.elf
+*.cof
+*.map
+*.lst
+*.s
+*.pre
+
+# Operating System and Editor specific files
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# Other C project recommendations from Github
+# Prerequisites
+*.d
+
+# Object files
+*.o
+*.obj
+
+# Linker output
+*.ilk
+*.exp
+
+# Precompiled Headers
+*.gch
+*.pch
+
+# Libraries
+*.lib
+*.a
+*.la
+*.lo
+
+# Shared objects (inc. Windows DLLs)
+*.dll
+*.so
+*.so.*
+*.dylib
+
+# Executables
+*.exe
+*.out
+*.app
+*.i*86
+*.x86_64
+
+# Debug files
+*.dSYM/
+*.su
+*.idb
+*.pdb
+
+# Kernel Module Compile Results
+*.mod*
+*.cmd
+.tmp_versions/
+modules.order
+Module.symvers
+Mkfile.old
+dkms.conf
+
+# debug information files
+*.dwo
+
+# Large Files
+*.zip
+*.pdf
