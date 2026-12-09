@@ -59,6 +59,14 @@ _main:
     movlw   LED_CLEAR_BITMASK   ; load W with bitmask to clear upper 4 bits
     banksel LATD            ; set Bank Select value for LATx registers (bank 01)
     andwf   LATD, f, b      ; bitwise-AND W with LATD and store result in LATD
+    
+    movlw LED_CLEAR_BITMASK
+    banksel TRISD
+    andwf TRISD f, b
+    
+    movlw LED_CLEAR_BITMASK
+    banksel ODCOND
+    andwf ODCOND f, b
 
 
     ; --- Main Application Loop ---
