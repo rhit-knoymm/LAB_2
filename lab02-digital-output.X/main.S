@@ -101,7 +101,7 @@ delayCnt:
 ;   counter. Can be accomplished using #define or EQU. Examples:
 ; CONSTANT_LABEL_A       EQU     0x1F
 ; #define    CONSTANT_LABEL_B    0x2E
-    
+
 #define delay_msb 0xA2
 #define delay_lsb 0xC3
     
