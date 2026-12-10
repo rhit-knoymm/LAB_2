@@ -102,7 +102,9 @@ delayCnt:
 ; CONSTANT_LABEL_A       EQU     0x1F
 ; #define    CONSTANT_LABEL_B    0x2E
 #define CONSTANT_LABEL_A 0x1F
-
+#define delay_msb 0xA3
+#define delay_lsb 0x5F
+    
 GLOBAL _main        ; Declare 'main' as globally accessible symbol
 
 PSECT code          ; Use pre-defined 'code' psect for main
@@ -133,22 +135,21 @@ _main:
 mainLoop:               ; infinite loop
     ; TODO  initialize counting loop (see next TODO)
     ;   [it is okay if mainLoop IS the counting loop]
-    movlw 0x10 ; gets f to be 0001000
+    movlw 0x10 ; gets w to be 0001000
     banksel LATD ; gets register D
-    addwf LATD ; adds f with registor D
+    addwf LATD, f, b ; adds w with registor D
     
-    ; TODO  make a counting loop which cycles through all 16 possible values 
-    ;   on RD7-4 (0->15); update binary output on LEDs by writing to LATD.
-    ;   This loop goes inside main loop (or main loop could be counting loop)
+    movlw delay_lsb
+    banksel delaycount
+    movwf delaycount, b
     
-    ; TODO  delay for 500 ms at each value (instruction cycle will be 4us).
-    ;   Create loop here inside of counting loop. 
-    ;   Initialize delay counter before delay loop
+    movlw delay_msb
+    movwf delaycount+1, b
     delayloop:
-    movlw 0x0F ; initialize the count
-    movwf 0x2A ; move the initialize into f
-    decf 0x0F ; decrement f by 1
-    BNZ delayloop; loop until f is 0
+    decfsz delaycount f, b
+    goto delayloop
+    decfaz delaycount+1, f, b
+    goto delayloop
     ; TODO complete counting loop (if any additional steps necessary)
         
     goto mainLoop       ; end of infinite loop
