@@ -86,7 +86,7 @@ _resetVec:
 ; Define a program data variable to store counter for delay 
 ;   - set as GLOBAL to make it visible to debugger
 ;   - allocate storage in common (Access bank) memory
-GLOBAL delayCnt
+GLOBAL delaycount
 
 ; These are bitmasks which can be used for clearing/setting bits related to the
 ;   upper 4 pins of Port D
@@ -101,9 +101,9 @@ delayCnt:
 ;   counter. Can be accomplished using #define or EQU. Examples:
 ; CONSTANT_LABEL_A       EQU     0x1F
 ; #define    CONSTANT_LABEL_B    0x2E
-#define CONSTANT_LABEL_A 0x1F
-#define delay_msb 0xA3
-#define delay_lsb 0x5F
+    
+#define delay_msb 0xA2
+#define delay_lsb 0xC3
     
 GLOBAL _main        ; Declare 'main' as globally accessible symbol
 
@@ -145,11 +145,14 @@ mainLoop:               ; infinite loop
     
     movlw delay_msb
     movwf delaycount+1, b
-    delayloop:
+    
+delayloop:
     decfsz delaycount f, b
     goto delayloop
-    decfaz delaycount+1, f, b
+    
+    decfsz delaycount+1, f, b
     goto delayloop
+    
     ; TODO complete counting loop (if any additional steps necessary)
         
     goto mainLoop       ; end of infinite loop
