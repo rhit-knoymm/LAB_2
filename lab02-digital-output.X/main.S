@@ -1,9 +1,8 @@
 ; Lab 2 - digital output template
-; 
-; TODO  add header to all source files (then remove this line)
-; description:  TODO  add description of program here
-; modified-by:  TODO  add name here
-; last-modified:  TODO  add date of last modification here
+;
+; description:  Lab 2 code
+; modified-by:  Mason Knoy
+; last-modified:  12/10/2026
 
 ; TODO  add copy-paste of configuration code here (w/ include of xc.inc at end)
 ;   - set CONFIG1:External Oscillator Selection = Oscillator not enabled
@@ -42,7 +41,7 @@ delayCnt:
 ;   counter. Can be accomplished using #define or EQU. Examples:
 ; CONSTANT_LABEL_A       EQU     0x1F
 ; #define    CONSTANT_LABEL_B    0x2E
-
+#define CONSTANT_LABEL_A 0x1F
 
 GLOBAL _main        ; Declare 'main' as globally accessible symbol
 
@@ -60,11 +59,11 @@ _main:
     banksel LATD            ; set Bank Select value for LATx registers (bank 01)
     andwf   LATD, f, b      ; bitwise-AND W with LATD and store result in LATD
     
-    movlw LED_CLEAR_BITMASK
+    movlw LED_CLEAR_BITMASK ; setting up the top 4 bits to be output
     banksel TRISD
     andwf TRISD f, b
     
-    movlw LED_CLEAR_BITMASK
+    movlw LED_CLEAR_BITMASK ; setting up the top 4 bits to be push-pull
     banksel ODCOND
     andwf ODCOND f, b
 
