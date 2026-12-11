@@ -103,7 +103,7 @@ delaycount:
 ; #define    CONSTANT_LABEL_B    0x2E
 
 #define delay_msb 0xA2
-#define delay_lsb 0xC3
+#define delay_lsb 0xDF
     
 GLOBAL _main        ; Declare 'main' as globally accessible symbol
 
