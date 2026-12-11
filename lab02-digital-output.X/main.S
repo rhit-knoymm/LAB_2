@@ -94,7 +94,7 @@ GLOBAL delaycount
 #define	    LED_CLEAR_BITMASK   0x0F
 
 PSECT udata_acs     ; Use pre-defined 'udata_acs' psect for Access Bank memory
-delayCnt:
+delaycount:
     DS  2           ; Reserve 2-byte storage (delayCnt is 16-bit) in Access Bank
 
 ; TODO define a constant value (or values) to be used when initializing delay
@@ -123,11 +123,11 @@ _main:
     
     movlw LED_CLEAR_BITMASK ; setting up the top 4 bits to be output
     banksel TRISD
-    andwf TRISD f, b
+    andwf TRISD, f, b
     
     movlw LED_CLEAR_BITMASK ; setting up the top 4 bits to be push-pull
     banksel ODCOND
-    andwf ODCOND f, b
+    andwf ODCOND, f, b
 
 
     ; --- Main Application Loop ---
@@ -147,7 +147,7 @@ mainLoop:               ; infinite loop
     movwf delaycount+1, b
     
 delayloop:
-    decfsz delaycount f, b
+    decfsz delaycount, f, b
     goto delayloop
     
     decfsz delaycount+1, f, b
